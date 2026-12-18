@@ -1,0 +1,38 @@
+#<mnt_point>		<type>		<device>						<mnt_flags and options>
+
+/boot			emmc		/dev/block/by-name/boot		flags=display="BOOT";backup=1;flashimg=1;slotselect
+/cache			ext4		/dev/block/by-name/rescue		flags=display="CACHE"
+/data           f2fs		/dev/block/by-name/userdata		flags=fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+/dtbo			emmc		/dev/block/by-name/dtbo		flags=display="DTBO";backup=1;flashimg=1;slotselect
+
+# Userdata/Metadata partitions
+/metadata       ext4    /dev/block/by-name/metadata                                         flags=display=Metadata
+
+# AVB partitions
+/vbmeta			emmc		/dev/block/by-name/vbmeta		flags=display="VBMETA";flashimg=1;slotselect
+/vbmeta_system		emmc		/dev/block/by-name/vbmeta_system	flags=display="VBMETA SYSTEM";flashimg=1;slotselect
+
+# Persistent Firmware & Properties
+/persist		ext4		/dev/block/by-name/persist		flags=display="PERSIST"
+/persist_image		emmc		/dev/block/by-name/persist		flags=display="PERSIST";backup=1;flashimg=1
+/boot_para		emmc		/dev/block/by-name/boot_para	flags=display="BOOT_PARA"
+/logo			emmc		/dev/block/by-name/logo		flags=display="LOGO";backup=1
+/misc			emmc		/dev/block/by-name/misc		flags=display="MISC";backup=1;flashimg=1
+/para			emmc		/dev/block/by-name/para		flags=display="PARA"
+
+/protect_f		ext4		/dev/block/by-name/protect1		flags=display="PROTECT_F"
+/protect_s		ext4		/dev/block/by-name/protect2		flags=display="PROTECT_S"
+/nvdata			ext4		/dev/block/by-name/nvdata		flags=display="NVDATA"
+/nvcfg			ext4		/dev/block/by-name/nvcfg		flags=display="NVCFG"
+/frp            emmc    /dev/block/by-name/frp                                   flags=display="FRP";backup=1;wipeingui
+
+/nvram			emmc		/dev/block/by-name/nvram		flags=display="NVRAM"
+/proinfo		emmc		/dev/block/by-name/proinfo		flags=display="PROINFO"
+/bootloader		emmc		/dev/block/by-name/lk		flags=display="BOOTLOADER"
+/bootloader2		emmc		/dev/block/by-name/lk2		flags=display="BOOTLOADER2"
+
+# Internal Storage
+/storage        f2fs        /data/media/0                                       flags=display="Internal Storage";backup=1;usermrf;fsflags="bind";removable
+
+# External Storage
+/usb_otg auto /dev/block/sdd1 /dev/block/sdd flags=display="USB-OTG";storage;wipeingui;removable
