@@ -57,7 +57,8 @@ PRODUCT_PACKAGES += \
 TARGET_RECOVERY_DEVICE_MODULES += \
     libkeymaster4 \
     libkeymaster41 \
-    libpuresoftkeymasterdevice
+    libpuresoftkeymasterdevice \
+    libresetprop
 
 # OEM otacerts
 PRODUCT_EXTRA_RECOVERY_KEYS += \
